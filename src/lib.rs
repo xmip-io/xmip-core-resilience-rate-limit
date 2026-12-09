@@ -36,6 +36,18 @@ pub struct RateLimit {
     bucket: Mutex<Bucket>,
 }
 
+/// The interval, the burst and the bucket: the clock has no words of its
+/// own.
+impl std::fmt::Debug for RateLimit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("RateLimit")
+            .field("interval", &self.interval)
+            .field("burst", &self.burst)
+            .field("bucket", &self.bucket)
+            .finish_non_exhaustive()
+    }
+}
+
 impl RateLimit {
     /// One permit every `permits_per` counted on `clock`, up to `burst` held
     /// at once. A burst of zero is taken as one; an interval of zero never
