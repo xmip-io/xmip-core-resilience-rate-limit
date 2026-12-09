@@ -119,6 +119,7 @@ impl Guard for RateLimit {
         // attempt takes it, so the refill clock moves on by one interval.
         let ready_at = bucket.refilled_at.saturating_add(nanos(self.interval));
         bucket.refilled_at = ready_at;
+        drop(bucket);
         Decision::Wait(between(now, ready_at))
     }
 
